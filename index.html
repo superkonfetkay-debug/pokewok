@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeWok</title>
+    <!-- Chosen Palette: High Contrast Dark (Deep Black, Vibrant Red, Cool Gray) -->
+    <!-- Application Structure Plan: A highly condensed, non-scrolling mobile-first layout (100vh) designed for high contrast and modern aesthetics. Structure: 1. Fixed Header (small logo/title). 2. Main Content (Links & Reviews) is scrollable in the middle section only. 3. Floating Fixed Footer (Elevated, animated ad carousel). This structure ensures high readability on a dark background and instant access to all critical elements. -->
+    <!-- Visualization & Content Choices: Goal: High contrast, modern look. Method: Buttons use a strong red fill or dark gray fill for differentiation. The ad container is a lifted dark card with a prominent shadow. Libraries: Vanilla JS for state management and carousel logic. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. CUSTOM FONT FACE - ASSUMING FILE IS IN ROOT */
+        @font-face {
+            font-family: 'Benzin Medium';
+            src: url('Benzin Medium.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* 2. BASE & LAYOUT STYLES - DARK MODE */
+        .font-benzin { 
+            font-family: 'Benzin Medium', sans-serif; 
+        }
+        .font-sans { 
+            font-family: 'Inter', sans-serif; 
+        }
+        body {
+            /* Deep Dark Background Color */
+            background-color: #1A1A1A; 
+            height: 100vh;
+            overflow: hidden; 
+        }
+        /* Primary Text Color - Light Gray for contrast */
+        .text-primary-light {
+            color: #E0E0E0;
+        }
+        
+        /* 3. AESTHETIC BUTTON STYLES (Soft, clean, and responsive) */
+        .btn-trendy {
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            /* Soft, elevated shadow suitable for dark mode */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); 
+        }
+        .btn-trendy:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 4. LOADER ANIMATIONS (Smooth fade only) */
+        @keyframes pulse-opacity {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        #loader-logo {
+            /* Убрано вращение, оставлено мягкое пульсирование */
+            animation: pulse-opacity 2s infinite ease-in-out;
+        }
+
+        /* 5. AD SLIDER ANIMATIONS */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .ad-slide-enter {
+            animation: slideIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-primary-light flex flex-col">
+
+    <!-- 1. LOADING SCREEN (Темный фон, красный текст) -->
+    <div id="loader" class="fixed inset-0 bg-[#1A1A1A] z-50 flex flex-col items-center justify-center transition-opacity duration-700 ease-in-out">
+        <img id="loader-logo" src="s1.png" alt="Логотип PokeWok" class="w-32 h-32 mb-8 rounded-full shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/1000x1000/1A1A1A/E53935?text=P.W.';">
+        <!-- text-center для корректного переноса на мобильных -->
+        <p class="text-xl font-sans font-medium text-[#E53935] tracking-wider text-center">СПАСИБО, ЧТО ЗАШЛИ. НАМ ПРИЯТНО!</p>
+    </div>
+
+    <!-- 2. FIXED HEADER (Закреплен, контрастный) -->
+    <header id="header" class="fixed top-0 left-0 right-0 h-14 bg-black/90 shadow-xl z-30 flex items-center p-3 opacity-0 transition-opacity duration-500">
+        <img src="s1.png" alt="Логотип PokeWok" class="w-10 h-10 rounded-full mr-3" onerror="this.onerror=null;this.src='https://placehold.co/1000x1000/000000/E0E0E0?text=PW';">
+        <h1 class="font-benzin text-2xl text-white tracking-wider leading-none">POKEWOK</h1>
+    </header>
+
+    <!-- 3. MAIN CONTENT (Прокручиваемый ТОЛЬКО в этой зоне) -->
+    <main id="content" class="flex-grow pt-14 pb-36 p-4 opacity-0 transition-opacity duration-500 overflow-y-scroll">
+        <div class="space-y-5">
+
+            <!-- БЛОК 1: ТЕЛЕФОН КАЧЕСТВА (Яркий красный акцент) -->
+            <section class="p-4 bg-[#E53935] rounded-3xl shadow-xl text-center">
+                <h2 class="font-benzin text-xl text-white mb-2">ВОПРОСЫ О КАЧЕСТВЕ?</h2>
+                <p class="text-sm text-white/90 mb-3">Прежде чем оставлять отзыв, позвоните нам, мы решим проблему моментально!</p>
+                <!-- Обновленный телефонный номер -->
+                <a href="tel:88112602002" class="inline-block w-full bg-white text-[#E53935] font-extrabold py-3 rounded-2xl text-lg tracking-wider btn-trendy hover:bg-gray-100">
+                    8(8112)602-002
+                </a>
+            </section>
+
+            <!-- БЛОК 2: ОТЗЫВЫ (Темные кнопки, красный заголовок) -->
+            <section>
+                <h2 class="font-benzin text-center text-3xl text-[#E53935] mb-4">ОСТАВИТЬ ОТЗЫВ</h2>
+                <div class="grid grid-cols-1 gap-3">
+                    <!-- Яндекс Карты -->
+                    <a href="https://yandex.ru/maps/org/pokewok/99645996304?si=018n5a87xab62ygb5znkzk7xaw" target="_blank" class="bg-[#333333] text-white p-4 rounded-2xl flex items-center justify-center font-bold text-base btn-trendy hover:bg-[#444444]">
+                        <span class="mr-3 text-xl">⭐</span> Яндекс Карты 
+                    </a>
+                    <!-- 2ГИС -->
+                    <a href="https://2gis.ru/pskov/search/pokewok/firm/70000001051208745/tab/reviews?m=37.62017%2C55.753978%2F10.79" target="_blank" class="bg-[#292929] text-white p-4 rounded-2xl flex items-center justify-center font-bold text-base btn-trendy hover:bg-[#333333]">
+                        <span class="mr-3 text-xl">💬</span> 2ГИС 
+                    </a>
+                </div>
+            </section>
+            
+            <!-- БЛОК 3: СОЦИАЛЬНЫЕ СЕТИ -->
+            <section class="mb-4">
+                 <h2 class="font-benzin text-center text-3xl text-[#E53935] mb-4">МЫ В СЕТИ</h2>
+                 <div class="grid grid-cols-2 gap-3">
+                    <!-- Обновленный главный сайт -->
+                    <a href="https://pokewok.ru" target="_blank" class="bg-[#E53935] text-white p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-sm btn-trendy hover:bg-[#D32F2F]">
+                         <span class="mb-1 text-xl">🌐</span> POKEWOK.RU
+                    </a>
+                    <a href="https://vk.com/pokewok" target="_blank" class="bg-[#333333] text-white p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-sm btn-trendy hover:bg-[#444444]">
+                        <span class="mb-1 text-xl">👥</span> VK
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 4. FLOATING FIXED FOOTER (Левитирующая реклама) -->
+    <!-- bottom-6 для отрыва от края, bg-black/95 для темного фона -->
+    <footer id="ad-slider-container" class="fixed bottom-6 left-4 right-4 h-28 bg-black/95 backdrop-blur-sm shadow-2xl rounded-2xl z-40 p-3 flex flex-col transition-all duration-300">
+        <div id="ad-slider" class="flex-grow w-full relative overflow-hidden rounded-xl">
+            <!-- Слайды будут вставляться сюда JS -->
+        </div>
+        <div id="ad-pagination" class="flex justify-center space-x-1 mt-1">
+            <!-- Точки пагинации будут вставляться сюда JS -->
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            const content = document.getElementById('content');
+            const header = document.getElementById('header');
+            
+            // Показываем контент после загрузки
+            window.setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.addEventListener('transitionend', () => {
+                    loader.style.display = 'none';
+                    content.style.opacity = '1';
+                    header.style.opacity = '1';
+                });
+            }, 1500);
+
+            // --- АКЦИИ И СЛАЙДЕР ---
+            const ads = [
+                {
+                    img: 'ad1.png',
+                    placeholder: 'https://placehold.co/1000x1000/E53935/FFFFFF?text=Акция+1',
+                    text: 'РОЛЛ В ПОДАРОК! Бесплатный ролл на первый заказ. Подробнее на нашем сайте!'
+                },
+                {
+                    img: 'ad2.png',
+                    placeholder: 'https://placehold.co/1000x1000/1A1A1A/E53935?text=Акция+2',
+                    text: 'КОМБО: Идеальные собранные нами сеты для себя или компании'
+                },
+                {
+                    img: 'ad3.png',
+                    placeholder: 'https://placehold.co/1000x1000/333333/E0E0E0?text=Акция+3',
+                    text: 'НОВИНКИ: Постоянные новинки и акции на нашем сайте!'
+                }
+            ];
+
+            let currentAdIndex = 0;
+            const adSlider = document.getElementById('ad-slider');
+            const adPagination = document.getElementById('ad-pagination');
+
+            // Создание точек пагинации
+            ads.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('w-2', 'h-2', 'rounded-full', 'bg-gray-700', 'transition-colors', 'duration-300', 'cursor-pointer');
+                dot.dataset.index = index;
+                dot.onclick = () => {
+                    currentAdIndex = index - 1; 
+                    nextAd();
+                };
+                adPagination.appendChild(dot);
+            });
+            const dots = adPagination.querySelectorAll('div');
+
+            function updateAdDisplay() {
+                const ad = ads[currentAdIndex];
+
+                // Обновление слайда
+                adSlider.innerHTML = `
+                    <div class="ad-slide-enter absolute inset-0 flex items-center">
+                        <img src="${ad.img}" alt="Рекламный баннер" class="w-16 h-16 object-cover rounded-xl mr-4 flex-shrink-0 shadow-md" onerror="this.onerror=null;this.src='${ad.placeholder}';">
+                        <!-- Класс truncate убран для переноса текста -->
+                        <p class="font-semibold text-sm text-[#E0E0E0] tracking-wide">${ad.text}</p>
+                    </div>
+                `;
+                
+                // Обновление пагинации (Активный цвет - Красный)
+                dots.forEach(dot => {
+                    dot.classList.remove('bg-[#E53935]');
+                    dot.classList.add('bg-gray-700');
+                });
+                dots[currentAdIndex].classList.remove('bg-gray-700');
+                dots[currentAdIndex].classList.add('bg-[#E53935]'); 
+            }
+
+            function nextAd() {
+                currentAdIndex = (currentAdIndex + 1) % ads.length;
+                updateAdDisplay();
+            }
+            
+            updateAdDisplay();
+            setInterval(nextAd, 5000); // Автоматическая смена каждые 5 секунд
+        });
+    </script>
+</body>
+</html>
